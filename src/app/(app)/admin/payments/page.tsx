@@ -79,7 +79,7 @@ export default async function AdminPaymentsPage() {
     );
   }
 
-  const admin = createAdminClient();
+  const admin = await createAdminClient();
   const [
     paidCountRes,
     refundedCountRes,

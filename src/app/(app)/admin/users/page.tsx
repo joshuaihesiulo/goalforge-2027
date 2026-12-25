@@ -64,7 +64,7 @@ export default async function AdminUsersPage({
     );
   }
 
-  const admin = createAdminClient();
+  const admin = await createAdminClient();
   const isUuid = UUID_RE.test(rawQ);
   const term = rawQ.replace(/[%_,()\\"]/g, " ").trim();
   const parsedPage = Math.max(1, Number.parseInt(query.page ?? "1", 10) || 1);

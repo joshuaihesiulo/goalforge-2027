@@ -87,7 +87,7 @@ export async function insertNotification(params: {
 }): Promise<boolean> {
   if (!isAdminConfigured()) return false;
   try {
-    const admin = createAdminClient();
+    const admin = await createAdminClient();
     const { error } = await admin.from("notifications").insert({
       user_id: params.userId,
       kind: params.kind,

@@ -47,7 +47,7 @@ export async function createCheckoutIntent(user: { id: string; email: string }):
 
   const reference = `gf_${randomUUID()}`;
   try {
-    const admin = createAdminClient();
+    const admin = await createAdminClient();
     const { error } = await admin.from("payment_intents").insert({
       user_id: user.id,
       product_key: access.settings.edition.productKey,
@@ -81,7 +81,7 @@ export interface CheckoutStatus {
 export async function getCheckoutStatus(userId: string, reference: string): Promise<CheckoutStatus | null> {
   if (!REFERENCE_RE.test(reference) || !isAdminConfigured()) return null;
   try {
-    const admin = createAdminClient();
+    const admin = await createAdminClient();
     const { data } = await admin
       .from("payment_intents")
       .select("status, user_id")

@@ -20,7 +20,7 @@ export async function getAdminProfileMap(
   const map = new Map<string, AdminProfileLite>();
   if (ids.length === 0) return map;
   try {
-    const admin = createAdminClient();
+    const admin = await createAdminClient();
     const { data, error } = await admin.from("profiles").select("id, email, display_name, role").in("id", ids);
     if (error) {
       log("warn", "admin_profile_lookup_failed", { code: error.code ?? "unknown" });

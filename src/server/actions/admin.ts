@@ -22,7 +22,7 @@ async function audit(
   metadata: Record<string, unknown>,
 ): Promise<void> {
   try {
-    const admin = createAdminClient();
+    const admin = await createAdminClient();
     const { error } = await admin.from("admin_audit_events").insert({
       actor_id: actorId,
       action,
@@ -59,7 +59,7 @@ export async function adminUpdateLimitsAction(userId: string, _prev: FormState, 
   const data = parsed.data;
 
   try {
-    const admin = createAdminClient();
+    const admin = await createAdminClient();
     const { data: profile } = await admin.from("profiles").select("id").eq("id", parsedId.data).maybeSingle();
     if (!profile) return formError("That account could not be found.");
 
@@ -108,7 +108,7 @@ export async function adminGrantEntitlementAction(_prev: FormState, formData: Fo
   const { user_id: targetUserId, note } = parsed.data;
 
   try {
-    const admin = createAdminClient();
+    const admin = await createAdminClient();
     const { data: profile } = await admin.from("profiles").select("id").eq("id", targetUserId).maybeSingle();
     if (!profile) return formError("That account could not be found.");
 
@@ -225,7 +225,7 @@ export async function adminSaveSettingsAction(_prev: FormState, formData: FormDa
   }
 
   try {
-    const admin = createAdminClient();
+    const admin = await createAdminClient();
     const now = new Date().toISOString();
     const { error } = await admin.from("app_settings").upsert(
       [

@@ -68,7 +68,7 @@ function zonedNow(timeZone: string, now: Date): { today: string; weekday: string
 }
 
 async function claimDelivery(
-  admin: ReturnType<typeof createAdminClient>,
+  admin: Awaited<ReturnType<typeof createAdminClient>>,
   userId: string,
   kind: ReminderKind,
   periodKey: string,
@@ -89,7 +89,7 @@ async function claimDelivery(
 }
 
 async function markDelivery(
-  admin: ReturnType<typeof createAdminClient>,
+  admin: Awaited<ReturnType<typeof createAdminClient>>,
   userId: string,
   kind: ReminderKind,
   periodKey: string,
@@ -132,7 +132,7 @@ export async function runReminders(now: Date = new Date()): Promise<ReminderRunR
   if (!isAdminConfigured()) return { ...base, error: "not_configured" };
 
   try {
-    const admin = createAdminClient();
+    const admin = await createAdminClient();
     const [profilesRes, settingsRes] = await Promise.all([
       admin
         .from("profiles")

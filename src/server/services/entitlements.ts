@@ -7,7 +7,7 @@ export async function getActiveEntitlement(
   userId: string,
   productKey: string = PRODUCT_KEY,
 ): Promise<Entitlement | null> {
-  const admin = createAdminClient();
+  const admin = await createAdminClient();
   const { data } = await admin
     .from("entitlements")
     .select("*")
@@ -34,7 +34,7 @@ export async function grantEntitlement(params: {
   productKey?: string;
   expiresAt?: string | null;
 }): Promise<{ entitlement: Entitlement; created: boolean }> {
-  const admin = createAdminClient();
+  const admin = await createAdminClient();
   const productKey = params.productKey ?? PRODUCT_KEY;
 
   const existing = await getActiveEntitlement(params.userId, productKey);
@@ -71,7 +71,7 @@ export async function revokeActiveEntitlements(
   userId: string,
   productKey: string = PRODUCT_KEY,
 ): Promise<number> {
-  const admin = createAdminClient();
+  const admin = await createAdminClient();
   const { data, error } = await admin
     .from("entitlements")
     .update({ status: "revoked", revoked_at: new Date().toISOString() })

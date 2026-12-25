@@ -12,7 +12,7 @@ import {
 
 /** PRD §13 metrics. Reads only aggregate counters, never private notes or goals. */
 export async function getAnalyticsReport(): Promise<AnalyticsReport> {
-  const admin = createAdminClient();
+  const admin = await createAdminClient();
   const [profilesRes, eventsRes, aiRes, paymentsRes] = await Promise.all([
     admin.from("profiles").select("id, onboarded_at").limit(10000),
     admin.from("analytics_events").select("user_id, event, created_at").order("created_at", { ascending: false }).limit(5000),

@@ -92,7 +92,7 @@ export async function deleteAccountAction(_prev: FormState, formData: FormData):
 
   try {
     await trackEvent(user.id, "account_deletion_requested", {});
-    const admin = createAdminClient();
+    const admin = await createAdminClient();
     const { error } = await admin.auth.admin.deleteUser(user.id);
     if (error) {
       log("error", "account_delete_failed", { code: error.status ?? "unknown" });

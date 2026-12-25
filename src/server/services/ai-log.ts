@@ -33,7 +33,7 @@ export async function logAiGeneration(entry: AiGenerationEntry): Promise<void> {
   };
   try {
     if (isAdminConfigured()) {
-      const admin = createAdminClient();
+      const admin = await createAdminClient();
       const { error } = await admin.from("ai_generations").insert(record);
       if (error) log("warn", "ai_log_failed", { kind: entry.kind, code: error.code });
       return;

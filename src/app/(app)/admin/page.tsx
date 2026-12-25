@@ -84,7 +84,7 @@ export default async function AdminOverviewPage() {
     );
   }
 
-  const admin = createAdminClient();
+  const admin = await createAdminClient();
 
   const [
     usersCount,

@@ -32,7 +32,7 @@ export const getAppSettings = cache(async (): Promise<AppSettings> => {
     return { limits: DEFAULT_LIMITS_SETTINGS, edition: DEFAULT_EDITION_SETTINGS };
   }
   try {
-    const admin = createAdminClient();
+    const admin = await createAdminClient();
     const { data } = await admin.from("app_settings").select("key, value").in("key", ["limits", "edition"]);
     const rows = (data ?? []) as { key: string; value: unknown }[];
     const limitsRaw = rows.find((r) => r.key === "limits")?.value;
@@ -77,7 +77,7 @@ export const getAccessContext = cache(async (userId: string, productKey: string 
 
   if (isAdminConfigured()) {
     try {
-      const admin = createAdminClient();
+      const admin = await createAdminClient();
       const [{ data: entitlementRow }, { data: overrideRow }] = await Promise.all([
         admin
           .from("entitlements")
@@ -112,7 +112,7 @@ export const getAccessContext = cache(async (userId: string, productKey: string 
 export const getUsageSummary = cache(async (userId: string, timezone: string): Promise<UsageSnapshot> => {
   if (!isAdminConfigured()) return EMPTY_USAGE;
   try {
-    const admin = createAdminClient();
+    const admin = await createAdminClient();
     const now = new Date();
     const day = zonedDayBoundsUtc(timezone, now);
     const month = zonedMonthBoundsUtc(timezone, now);

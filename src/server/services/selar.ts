@@ -24,7 +24,7 @@ async function findPaymentByReferenceOrTransaction(
   reference: string | null,
   transactionId: string | null,
 ): Promise<Payment | null> {
-  const admin = createAdminClient();
+  const admin = await createAdminClient();
   if (reference) {
     const { data } = await admin.from("payments").select("*").eq("provider_reference", reference).maybeSingle();
     if (data) return data as Payment;
@@ -60,7 +60,7 @@ export async function handleSelarWebhook(rawBody: string): Promise<SelarWebhookR
 
   const payloadHash = sha256(rawBody);
   const event = extractSelarEvent(payload, payloadHash.slice(0, 40));
-  const admin = createAdminClient();
+  const admin = await createAdminClient();
   const settings = await getAppSettings();
 
   // -------------------------------------------------------------------------

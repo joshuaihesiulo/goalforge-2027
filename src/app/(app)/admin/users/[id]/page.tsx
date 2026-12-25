@@ -118,7 +118,7 @@ export default async function AdminUserDetailPage({ params }: { params: Promise<
     );
   }
 
-  const admin = createAdminClient();
+  const admin = await createAdminClient();
   const { data: profileRow } = await admin.from("profiles").select("*").eq("id", id).maybeSingle();
   const profile = profileRow as AdminProfile | null;
   if (!profile) notFound();

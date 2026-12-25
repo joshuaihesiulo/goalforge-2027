@@ -10,7 +10,7 @@ export async function trackEvent(
 ): Promise<void> {
   if (!isAdminConfigured()) return;
   try {
-    const admin = createAdminClient();
+    const admin = await createAdminClient();
     const { error } = await admin.from("analytics_events").insert({ user_id: userId, event, properties });
     if (error) log("warn", "analytics_insert_failed", { event, code: error.code });
   } catch {
