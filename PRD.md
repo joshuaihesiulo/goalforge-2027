@@ -1,6 +1,5 @@
 # GOALFORGE 2027 — Product Requirements Document
 
-> **Brand update:** The product has been renamed **GOAL-FORCE 2027**; this document remains the original MVP specification for reference.
 
 **Version:** 1.0 | **MVP Definition** | **December 2026**
 

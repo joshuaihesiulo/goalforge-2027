@@ -14,7 +14,7 @@ import {
 
 /**
  * Firebase Auth + Firestore adapter exposing the small Supabase-compatible
- * surface used by GOAL-FORCE 2027. Activated with DATABASE_PROVIDER=firebase.
+ * surface used by GOALFORGE 2027. Activated with DATABASE_PROVIDER=firebase.
  * User-scoped reads are enforced in code (mirroring the Supabase RLS policies).
  */
 
@@ -427,7 +427,7 @@ export async function ensureFirebaseUserProfile(uid: string, email: string, name
     }
     const { data: existingEdition } = await adminClient.from("app_settings").select("key").eq("key", "edition").maybeSingle();
     if (!existingEdition) {
-      await adminClient.from("app_settings").insert({ key: "edition", value: { year: 2027, productKey: "goal_force_2027", title: "GOAL-FORCE 2027", priceMinor: null, currency: "NGN" } });
+      await adminClient.from("app_settings").insert({ key: "edition", value: { year: 2027, productKey: "goalforge_2027", title: "GOALFORGE 2027", priceMinor: null, currency: "NGN" } });
     }
     settingsSeeded = true;
   }

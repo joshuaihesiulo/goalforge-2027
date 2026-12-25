@@ -99,7 +99,7 @@
     text-transform: uppercase;
   }
 
-  /* Angular notch motif borrowed from the GOAL-FORCE mark. */
+  /* Angular notch motif borrowed from the GOALFORGE mark. */
   .notch-tr {
     clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
   }

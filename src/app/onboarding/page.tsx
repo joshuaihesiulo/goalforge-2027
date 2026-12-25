@@ -12,7 +12,7 @@ import { getCurrentUser, getCurrentProfile } from "@/server/auth";
 
 export const metadata: Metadata = {
   title: "Set up your planner",
-  description: "A few short questions to shape your GOAL-FORCE 2027 planner.",
+  description: "A few short questions to shape your GOALFORGE 2027 planner.",
   robots: { index: false, follow: false },
 };
 

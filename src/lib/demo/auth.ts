@@ -25,7 +25,7 @@ interface DemoAccount {
 }
 
 const ACCOUNTS_COOKIE = "gf_demo_accounts";
-const SEED_SECOND_EMAIL = "tunde@goal-force.local";
+const SEED_SECOND_EMAIL = "tunde@goalforge.local";
 
 function identityToUser(identity: DemoIdentity): User {
   return {

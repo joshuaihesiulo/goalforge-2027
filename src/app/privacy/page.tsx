@@ -7,7 +7,7 @@ import { getCurrentUser } from "@/server/auth";
 export const metadata: Metadata = {
   title: "Privacy notice",
   description:
-    "How GOAL-FORCE 2027 collects, uses, shares and protects your account data, goals, notes and reviews — and how to export or delete them.",
+    "How GOALFORGE 2027 collects, uses, shares and protects your account data, goals, notes and reviews — and how to export or delete them.",
 };
 
 const EFFECTIVE_DATE = "23 December 2026";
@@ -29,14 +29,14 @@ export default async function PrivacyPage() {
             Privacy notice
           </h1>
           <p className="mt-3 text-[15px] leading-7 text-muted">
-            Your goals, plans, notes and reviews are personal. This notice explains what GOAL-FORCE 2027 collects, why we
+            Your goals, plans, notes and reviews are personal. This notice explains what GOALFORGE 2027 collects, why we
             collect it, who processes it on our behalf, and the choices you have. Effective {EFFECTIVE_DATE}.
           </p>
 
           <div className="prose-legal mt-8 rounded-card border border-line bg-paper p-5 sm:p-8">
             <h2>1. Who we are</h2>
             <p>
-              GOAL-FORCE 2027 (&ldquo;GOAL-FORCE&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) is a personal goal-planning
+              GOALFORGE 2027 (&ldquo;GOALFORGE&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) is a personal goal-planning
               service for the 2027 edition. For the purposes of the Nigeria Data Protection Act 2023 (NDPA), we act as
               the data controller for the personal data described in this notice. You can reach us about any privacy
               matter at{" "}
@@ -89,7 +89,7 @@ export default async function PrivacyPage() {
               <li>To send the in-app and email reminders you ask for, and to send essential service messages.</li>
               <li>To process payments, confirm them on our server and manage entitlements, refunds and support.</li>
               <li>To keep the service reliable and fair: enforce usage limits, prevent abuse and fraud, and debug errors.</li>
-              <li>To understand which features are used so we can improve GOAL-FORCE, using aggregated or non-sensitive signals.</li>
+              <li>To understand which features are used so we can improve GOALFORGE, using aggregated or non-sensitive signals.</li>
             </ul>
             <p>
               We do not sell your personal data, and we do not use your private goals, notes, check-ins or AI messages to
@@ -105,7 +105,7 @@ export default async function PrivacyPage() {
               health records, card or bank details, government ID numbers) into AI prompts.
             </p>
             <p>
-              <strong>Launch gate:</strong> during pre-launch testing, GOAL-FORCE may run on Gemini&apos;s free tier.
+              <strong>Launch gate:</strong> during pre-launch testing, GOALFORGE may run on Gemini&apos;s free tier.
               Under the free tier, Google may use prompts and responses to improve its products. Before public launch
               we will either move to a paid/zero-retention tier or switch to a provider with equivalent data
               protections, and update this notice. Until that switch is complete, AI features are available only for
@@ -113,7 +113,7 @@ export default async function PrivacyPage() {
             </p>
 
             <h2>5. Who processes data on our behalf</h2>
-            <p>We share personal data only with service providers that help us operate GOAL-FORCE, under their own terms and data protection agreements:</p>
+            <p>We share personal data only with service providers that help us operate GOALFORGE, under their own terms and data protection agreements:</p>
             <ul>
               <li><strong>Supabase</strong> — authentication and database hosting. Row-level security restricts every private record to the account that created it.</li>
               <li><strong>Vercel</strong> — application hosting and delivery.</li>
@@ -184,8 +184,8 @@ export default async function PrivacyPage() {
 
             <h2>11. Children</h2>
             <p>
-              GOAL-FORCE is not directed at children under 13, and we do not knowingly collect their personal data. If
-              you are between 13 and 18, use GOAL-FORCE only with the involvement of a parent or guardian as required by
+              GOALFORGE is not directed at children under 13, and we do not knowingly collect their personal data. If
+              you are between 13 and 18, use GOALFORGE only with the involvement of a parent or guardian as required by
               the law where you live. If you believe a child has given us personal data, contact us and we will delete
               it.
             </p>

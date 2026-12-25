@@ -7,7 +7,7 @@ import { getAnalyticsReport } from "@/server/services/analytics-report";
 
 export const metadata: Metadata = {
   title: "Analytics",
-  description: "Aggregate product success metrics for GOAL-FORCE 2027.",
+  description: "Aggregate product success metrics for GOALFORGE 2027.",
 };
 
 export default async function AdminAnalyticsPage() {

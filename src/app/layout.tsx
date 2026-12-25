@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Lato, Montserrat } from "next/font/google";
 import "./globals.css";
-import { isDemoMode } from "@/lib/env";
-import { DemoBanner } from "@/components/app/DemoBanner";
+
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -23,23 +22,23 @@ const appUrl = process.env.NEXT_PUBLIC_APP_URL?.trim() || "http://localhost:3000
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl),
   title: {
-    default: "GOAL-FORCE 2027 — Your Personal Goal Planner",
-    template: "%s · GOAL-FORCE 2027",
+    default: "GOALFORGE 2027 — Your Personal Goal Planner",
+    template: "%s · GOALFORGE 2027",
   },
   description:
-    "Set meaningful goals, build a practical plan, take action and track your progress. GOAL-FORCE 2027 is your personal goal planner for the year ahead.",
-  applicationName: "GOAL-FORCE 2027",
+    "Set meaningful goals, build a practical plan, take action and track your progress. GOALFORGE 2027 is your personal goal planner for the year ahead.",
+  applicationName: "GOALFORGE 2027",
   keywords: ["goal planner", "personal goals", "action plan", "2027 planner", "goal tracking", "weekly review"],
-  authors: [{ name: "GOAL-FORCE" }],
+  authors: [{ name: "GOALFORGE" }],
   openGraph: {
     type: "website",
-    siteName: "GOAL-FORCE 2027",
-    title: "GOAL-FORCE 2027 — Your Personal Goal Planner",
+    siteName: "GOALFORGE 2027",
+    title: "GOALFORGE 2027 — Your Personal Goal Planner",
     description: "Plan. Organise. Achieve. Set goals, build practical plans and track your progress.",
   },
   twitter: {
     card: "summary",
-    title: "GOAL-FORCE 2027 — Your Personal Goal Planner",
+    title: "GOALFORGE 2027 — Your Personal Goal Planner",
     description: "Plan. Organise. Achieve. Set goals, build practical plans and track your progress.",
   },
   robots: { index: true, follow: true },
@@ -57,7 +56,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        {isDemoMode() ? <DemoBanner /> : null}
         {children}
       </body>
     </html>

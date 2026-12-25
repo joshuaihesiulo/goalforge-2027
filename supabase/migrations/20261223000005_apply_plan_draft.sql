@@ -1,4 +1,4 @@
--- GOAL-FORCE 2027 — apply a reviewed plan draft atomically
+-- GOALFORGE 2027 — apply a reviewed plan draft atomically
 -- Runs as the signed-in user (security invoker), so RLS applies to every
 -- statement. Regeneration only replaces untouched AI suggestions: anything
 -- the user edited, added (manual/template) or already started/completed is

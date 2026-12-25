@@ -1,4 +1,4 @@
--- GOAL-FORCE 2027 — default settings
+-- GOALFORGE 2027 — default settings
 -- These values are editable from the admin settings page. Limits are enforced
 -- server-side; `null` means "no cap" for that dimension. Daily limits are
 -- fair-use safety caps; totals are free-tier gates.
@@ -36,8 +36,8 @@ values
     'edition',
     '{
       "year": 2027,
-      "productKey": "goal_force_2027",
-      "title": "GOAL-FORCE 2027",
+      "productKey": "goalforge_2027",
+      "title": "GOALFORGE 2027",
       "priceMinor": null,
       "currency": "NGN"
     }'::jsonb

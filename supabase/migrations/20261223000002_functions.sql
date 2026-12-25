@@ -1,4 +1,4 @@
--- GOAL-FORCE 2027 — functions and triggers
+-- GOALFORGE 2027 — functions and triggers
 
 -- ---------------------------------------------------------------------------
 -- updated_at maintenance

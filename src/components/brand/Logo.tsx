@@ -2,9 +2,9 @@ import Link from "next/link";
 import clsx from "clsx";
 
 /**
- * GOAL-FORCE mark: two offset, angular, forward-moving arrow strokes.
- * Deliberately irregular — the upper stroke rises in two uneven steps and the
- * lower stroke follows with its own kink, both pointing up and to the right.
+ * GOALFORGE mark: two offset, angular, filled golden-yellow arrow forms taken
+ * from the approved GOALFORGE 2027 brand board — forward-moving, irregular,
+ * and deliberately not two arrowheads facing one another.
  */
 export function GoalforgeMark({
   className,
@@ -22,23 +22,10 @@ export function GoalforgeMark({
       role={title ? "img" : undefined}
       aria-hidden={title ? undefined : true}
       aria-label={title}
-      fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <path
-        d="M5 30 L20 15 L29 22 L47 4 M36 4 H47 V15"
-        stroke={color}
-        strokeWidth="7"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-      />
-      <path
-        d="M17 58 L31 44 L40 51 L58 33 M47 33 H58 V44"
-        stroke={color}
-        strokeWidth="7"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-      />
+      <path d="M14 40 L60 2 L60 44 L44 28 Z" fill={color} />
+      <path d="M0 58 L36 24 L36 58 L22 44 Z" fill={color} />
     </svg>
   );
 }
@@ -68,7 +55,7 @@ export function Logo({
               tone === "dark" ? "text-ink" : "text-white",
             )}
           >
-            GOAL-FORCE
+            GOALFORGE
           </span>
           <span
             className={clsx(
@@ -86,7 +73,7 @@ export function Logo({
 
   if (!href) return content;
   return (
-    <Link href={href} aria-label="GOAL-FORCE 2027 — home" className="inline-flex rounded-lg">
+    <Link href={href} aria-label="GOALFORGE 2027 — home" className="inline-flex rounded-lg">
       {content}
     </Link>
   );

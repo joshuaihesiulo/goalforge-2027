@@ -290,7 +290,7 @@ export async function runReminders(now: Date = new Date()): Promise<ReminderRunR
           } else {
             const greeting = user.display_name ? `Hi ${user.display_name.split(" ")[0]},` : "Hi,";
             const link = appUrl ? `${appUrl}${candidate.link}` : candidate.link;
-            const text = `${greeting}\n\n${candidate.title}.\n${candidate.body}\n\nOpen GOAL-FORCE: ${link}\n\nYou can change or turn off reminders any time in Settings.`;
+            const text = `${greeting}\n\n${candidate.title}.\n${candidate.body}\n\nOpen GOALFORGE: ${link}\n\nYou can change or turn off reminders any time in Settings.`;
             const sent = await sendEmail({ to: user.email, subject: candidate.title, text });
             if (sent.ok) {
               emailSent += 1;

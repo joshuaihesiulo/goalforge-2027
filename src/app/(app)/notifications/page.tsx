@@ -39,7 +39,7 @@ const KIND_META: Record<
   due_task: { label: "Due task", icon: ListTodo, box: "bg-gold-soft text-ink" },
   weekly_checkin: { label: "Weekly check-in", icon: NotebookPen, box: "bg-gold-soft text-ink" },
   monthly_review: { label: "Monthly review", icon: CalendarRange, box: "bg-gold-soft text-ink" },
-  system: { label: "From GOAL-FORCE", icon: Bell, box: "bg-sand text-ink" },
+  system: { label: "From GOALFORGE", icon: Bell, box: "bg-sand text-ink" },
   entitlement: { label: "Full access", icon: Sparkles, box: "bg-success-soft text-success" },
 };
 
