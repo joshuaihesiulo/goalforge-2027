@@ -1,4 +1,4 @@
--- GOALFORGE 2027 — initial schema
+-- GO FORCE — initial schema
 -- All user-owned rows are scoped by user_id and protected with RLS (see 003_rls_policies.sql).
 
 -- ---------------------------------------------------------------------------
@@ -214,7 +214,7 @@ create index ai_generations_user_kind_idx on public.ai_generations (user_id, kin
 create table public.payment_intents (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users (id) on delete cascade,
-  product_key text not null default 'goalforge_2027',
+  product_key text not null default 'go_force',
   provider text not null default 'selar',
   reference text not null unique,
   status text not null default 'created' check (status in ('created', 'completed', 'cancelled', 'expired')),
@@ -244,7 +244,7 @@ create index payments_user_idx on public.payments (user_id, created_at desc);
 create table public.entitlements (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users (id) on delete cascade,
-  product_key text not null default 'goalforge_2027',
+  product_key text not null default 'go_force',
   status text not null default 'active' check (status in ('active', 'revoked')),
   source text not null check (source in ('selar', 'admin', 'promo')),
   payment_id uuid references public.payments (id) on delete set null,

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const PRODUCT_KEY = "goalforge_2027";
+export const PRODUCT_KEY = "go_force";
 export const EDITION_YEAR = 2027;
 
 export const tierLimitsSchema = z.object({
@@ -62,7 +62,7 @@ export const DEFAULT_LIMITS_SETTINGS: LimitsSettings = {
 export const DEFAULT_EDITION_SETTINGS: EditionSettings = {
   year: EDITION_YEAR,
   productKey: PRODUCT_KEY,
-  title: "GOALFORGE 2027",
+  title: "GO FORCE",
   priceMinor: null,
   currency: "NGN",
 };

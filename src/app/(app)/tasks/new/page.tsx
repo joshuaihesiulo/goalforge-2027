@@ -13,7 +13,7 @@ import { listMilestoneOptions } from "@/server/services/tasks";
 
 export const metadata: Metadata = {
   title: "New task",
-  description: "Add a task to your GOALFORGE planner.",
+  description: "Add a task to your GO FORCE planner.",
 };
 
 export default async function NewTaskPage({

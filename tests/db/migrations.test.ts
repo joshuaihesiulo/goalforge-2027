@@ -71,7 +71,7 @@ describe("database migrations and RLS", () => {
     const edition = await db.query<{ value: { productKey: string; year: number } }>(
       "select value from public.app_settings where key = 'edition'",
     );
-    expect(edition.rows[0]?.value.productKey).toBe("goalforge_2027");
+    expect(edition.rows[0]?.value.productKey).toBe("go_force");
     expect(edition.rows[0]?.value.year).toBe(2027);
   });
 

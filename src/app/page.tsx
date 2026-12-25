@@ -82,7 +82,7 @@ const FEATURES = [
 const FAQS = [
   {
     q: "What can I do for free?",
-    a: "The free tier lets you get the full feel of GOALFORGE: guided onboarding, a limited number of active goals, a first AI-generated plan you can edit, goal clarification, the Today/Week/Month planner, manual progress tracking and weekly check-ins.",
+    a: "The free tier lets you get the full feel of GO FORCE: guided onboarding, a limited number of active goals, a first AI-generated plan you can edit, goal clarification, the Today/Week/Month planner, manual progress tracking and weekly check-ins.",
   },
   {
     q: "What does full access add?",
@@ -156,7 +156,7 @@ export default async function LandingPage({
         {accountDeleted ? (
           <div className="mx-auto max-w-6xl px-5 pt-8 sm:px-8 sm:pt-10">
             <Alert tone="success" title="Your account and data have been deleted.">
-              Everything in your GOALFORGE account — goals, plans, tasks, reviews and AI history — has been removed.
+              Everything in your GO FORCE account — goals, plans, tasks, reviews and AI history — has been removed.
               You&apos;re welcome back any time; creating a new account starts fresh. If this wasn&apos;t you, contact{" "}
               <a href={`mailto:${env.supportEmail}`} className="font-bold text-ink underline underline-offset-2">
                 {env.supportEmail}
@@ -180,7 +180,7 @@ export default async function LandingPage({
                 <span className="mt-1 inline-block bg-gold px-2.5 pb-1 text-ink">Achieve.</span>
               </h1>
               <p className="mt-6 max-w-xl text-[17px] leading-7 text-ink-soft text-wrap-pretty">
-                Set goals, build systems and track your progress. GOALFORGE turns important ambitions into clear,
+                Set goals, build systems and track your progress. GO FORCE turns important ambitions into clear,
                 realistic next steps — without making planning feel like a second job.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -272,7 +272,7 @@ export default async function LandingPage({
                   <p className="font-heading text-[15px] font-bold leading-snug text-white">
                     Your path may be irregular. Your progress can still be intentional.
                   </p>
-                  <p className="mt-1 text-xs text-white/60">The GOALFORGE principle</p>
+                  <p className="mt-1 text-xs text-white/60">The GO FORCE principle</p>
                 </div>
               </div>
             </div>
@@ -310,7 +310,7 @@ export default async function LandingPage({
                 From intention to action in four clear steps.
               </h2>
               <p className="mt-4 text-[17px] leading-7 text-ink-soft text-wrap-pretty">
-                GOALFORGE is a helpful guide, not a complicated project-management tool. Every screen answers one
+                GO FORCE is a helpful guide, not a complicated project-management tool. Every screen answers one
                 question: what is the next useful thing to do?
               </p>
             </div>
@@ -376,7 +376,7 @@ export default async function LandingPage({
                   Progress is rarely a straight line.
                 </h2>
                 <p className="mt-4 text-[15.5px] leading-7 text-white/75 text-wrap-pretty">
-                  The GOALFORGE mark is two offset, forward-moving strokes — a reminder that plans hit detours,
+                  The GO FORCE mark is two offset, forward-moving strokes — a reminder that plans hit detours,
                   pauses and course corrections. When that happens, you adjust the plan and keep moving with
                   intention. You are never shamed for a missed task.
                 </p>
@@ -384,7 +384,7 @@ export default async function LandingPage({
               <div className="mt-8 flex items-center gap-3 border-t border-white/15 pt-6">
                 <GoalforgeMark className="h-9 w-9 text-gold" />
                 <div>
-                  <p className="font-heading text-sm font-bold text-white">GOALFORGE 2027</p>
+                  <p className="font-heading text-sm font-bold text-white">GO FORCE</p>
                   <p className="text-xs text-white/60">Plan. Organise. Achieve.</p>
                 </div>
               </div>

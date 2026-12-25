@@ -15,7 +15,7 @@ function textToHtml(text: string): string {
     .split(/\n{2,}/)
     .map((chunk) => `<p style="margin:0 0 14px;line-height:1.6;color:#262626">${escapeHtml(chunk).replace(/\n/g, "<br />")}</p>`)
     .join("");
-  return `<!doctype html><html><body style="margin:0;background:#f5f0e8;padding:24px;font-family:Arial,Helvetica,sans-serif"><div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e7e2d9;border-radius:14px;padding:28px"><p style="margin:0 0 18px;font-size:13px;font-weight:bold;letter-spacing:0.12em;text-transform:uppercase;color:#6b6b6b">GOALFORGE 2027</p>${paragraphs}<p style="margin:22px 0 0;font-size:13px;color:#6b6b6b">Plan. Organise. Achieve.</p></div></body></html>`;
+  return `<!doctype html><html><body style="margin:0;background:#f5f0e8;padding:24px;font-family:Arial,Helvetica,sans-serif"><div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e7e2d9;border-radius:14px;padding:28px"><p style="margin:0 0 18px;font-size:13px;font-weight:bold;letter-spacing:0.12em;text-transform:uppercase;color:#6b6b6b">GO FORCE</p>${paragraphs}<p style="margin:22px 0 0;font-size:13px;color:#6b6b6b">Plan. Organise. Achieve.</p></div></body></html>`;
 }
 
 /** Sends a transactional email through Resend's HTTP API (no SDK dependency). */

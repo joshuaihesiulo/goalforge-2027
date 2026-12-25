@@ -1,4 +1,4 @@
-# GOALFORGE 2027 — Your Personal Goal Planner
+# GO FORCE — Your Personal Goal Planner
 
 **Plan. Organise. Achieve.** — Set goals, build systems and track your progress.
 
@@ -19,10 +19,10 @@ Open `http://localhost:3000` and sign in with:
 
 | | |
 |---|---|
-| Email | `demo@goalforge.local` |
+| Email | `demo@goforce.local` |
 | Password | `demo1234` |
 
-Demo mode also has a second user (`tunde@goalforge.local` / `demo1234`) to test account isolation, and `demo@goalforge.local` is an admin so `/admin/*` is fully testable. AI features use a deterministic local demo provider (no external API calls). For maximum speed, demo state is held **in memory** and resets on server restart (always freshly seeded). Set `GOALFORGE_DEMO_PERSIST=1` to snapshot changes to `.demo-data/demo.dump` so edits survive restarts; delete `.demo-data/` to reset.
+Demo mode also has a second user (`tunde@goforce.local` / `demo1234`) to test account isolation, and `demo@goforce.local` is an admin so `/admin/*` is fully testable. AI features use a deterministic local demo provider (no external API calls). For maximum speed, demo state is held **in memory** and resets on server restart (always freshly seeded). Set `GOALFORGE_DEMO_PERSIST=1` to snapshot changes to `.demo-data/demo.dump` so edits survive restarts; delete `.demo-data/` to reset.
 
 Set `GOALFORGE_DEMO=0` to disable demo mode and require real credentials. Set `GOALFORGE_DEMO=1` to force it. `.demo-data/` is gitignored.
 
@@ -49,7 +49,7 @@ npm run build       # production build
 
 | Variable | Where to get it |
 |---|---|
-| `NEXT_PUBLIC_APP_URL` | Your public origin, e.g. `https://goalforge.example.com` |
+| `NEXT_PUBLIC_APP_URL` | Your public origin, e.g. `https://go-force.example.com` |
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → API |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase → Project Settings → API |
 | `SUPABASE_SERVICE_ROLE_KEY` | **Server only** — Supabase → Project Settings → API |

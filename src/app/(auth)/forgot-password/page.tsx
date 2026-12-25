@@ -8,7 +8,7 @@ import { requestPasswordResetAction } from "@/server/actions/auth";
 
 export const metadata: Metadata = {
   title: "Reset your password",
-  description: "Request a password reset link for your GOALFORGE 2027 account.",
+  description: "Request a password reset link for your GO FORCE account.",
 };
 
 export default function ForgotPasswordPage() {

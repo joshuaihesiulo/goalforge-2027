@@ -63,7 +63,7 @@ export async function GET() {
     const timezone = profile?.timezone ?? DEFAULT_TIME_ZONE;
     const today = todayInTimeZone(timezone);
     const payload = {
-      format: "goalforge-export",
+      format: "go-force-export",
       version: 1,
       exported_at: new Date().toISOString(),
       account: profileRes?.data ?? { id: user.id, email: user.email ?? "" },
@@ -92,7 +92,7 @@ export async function GET() {
       status: 200,
       headers: {
         "Content-Type": "application/json; charset=utf-8",
-        "Content-Disposition": `attachment; filename="goalforge-export-${today}.json"`,
+        "Content-Disposition": `attachment; filename="go-force-export-${today}.json"`,
         "Cache-Control": "no-store",
       },
     });

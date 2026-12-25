@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Users — Admin",
-  description: "Search and manage GOALFORGE accounts.",
+  description: "Search and manage GO FORCE accounts.",
   robots: { index: false, follow: false },
 };
 

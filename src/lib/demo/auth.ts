@@ -38,6 +38,10 @@ function authError(message: string, code = "demo_auth_error") {
   return { message, code, status: 400, name: "AuthApiError" };
 }
 
+/** Cookie-keyed short-lived cache avoids repeated auth.users lookups per page. */
+const SESSION_CACHE = new Map<string, { row: DemoAuthUserRow; at: number }>();
+const SESSION_CACHE_TTL_MS = 5000;
+
 /** Auth shim operations need the same privilege Supabase Auth uses on auth.users. */
 async function withDemoAdmin<T>(fn: (db: PGlite) => Promise<T>): Promise<T> {
   const db = await getDemoDb();
@@ -88,9 +92,15 @@ export class DemoAuth {
   async getUser(): Promise<{ data: { user: User | null }; error: null }> {
     try {
       const store = await cookies();
-      const userId = readDemoSession(store.get(DEMO_SESSION_COOKIE)?.value);
+      const raw = store.get(DEMO_SESSION_COOKIE)?.value;
+      const userId = readDemoSession(raw);
       if (!userId) return { data: { user: null }, error: null };
+      const cached = raw ? SESSION_CACHE.get(raw) : undefined;
+      if (cached && Date.now() - cached.at < SESSION_CACHE_TTL_MS) {
+        return { data: { user: toUser(cached.row) }, error: null };
+      }
       const row = await findUserById(userId);
+      if (row && raw) SESSION_CACHE.set(raw, { row, at: Date.now() });
       return { data: { user: row ? toUser(row) : null }, error: null };
     } catch {
       return { data: { user: null }, error: null };
@@ -143,6 +153,7 @@ export class DemoAuth {
   }
 
   async signOut(): Promise<{ error: null }> {
+    SESSION_CACHE.clear();
     try {
       const store = await cookies();
       store.delete(DEMO_SESSION_COOKIE);
@@ -165,6 +176,7 @@ export class DemoAuth {
     if (!password || password.length < 8) {
       return { data: { user: null }, error: authError("Password must be at least 8 characters") };
     }
+    SESSION_CACHE.clear();
     return withDemoAdmin(async (db) => {
       const { rows } = await db.query<DemoAuthUserRow>(
         `update auth.users set encrypted_password = $2
@@ -185,6 +197,7 @@ export class DemoAuth {
 
   readonly admin = {
     deleteUser: async (userId: string): Promise<{ data: { user: null }; error: unknown }> => {
+      SESSION_CACHE.clear();
       try {
         await withDemoAdmin(async (db) => {
           await db.query("delete from auth.users where id = $1", [userId]);

@@ -46,12 +46,12 @@ export const DEMO_BOOTSTRAP_SQL = `
 `;
 
 type DemoGlobal = {
-  __goalforgeDemoDb?: Promise<PGlite>;
-  __goalforgeDemoQueue?: Promise<unknown>;
-  __goalforgeDemoSnapshotTimer?: ReturnType<typeof setTimeout>;
-  __goalforgeDemoColumnTypes?: Map<string, Map<string, string>>;
-  __goalforgeDemoRole?: "user" | "admin";
-  __goalforgeDemoUserId?: string;
+  __goForceDemoDb?: Promise<PGlite>;
+  __goForceDemoQueue?: Promise<unknown>;
+  __goForceDemoSnapshotTimer?: ReturnType<typeof setTimeout>;
+  __goForceDemoColumnTypes?: Map<string, Map<string, string>>;
+  __goForceDemoRole?: "user" | "admin";
+  __goForceDemoUserId?: string;
 };
 
 const g = globalThis as typeof globalThis & DemoGlobal;
@@ -63,20 +63,20 @@ export function isDemoPersistenceEnabled(): boolean {
 
 /** Serializes role switching + queries on the single PGlite connection. */
 export async function withDemoLock<T>(fn: () => Promise<T>): Promise<T> {
-  const previous = g.__goalforgeDemoQueue ?? Promise.resolve();
+  const previous = g.__goForceDemoQueue ?? Promise.resolve();
   const next = previous.then(fn, fn);
-  g.__goalforgeDemoQueue = next.catch(() => undefined);
+  g.__goForceDemoQueue = next.catch(() => undefined);
   return next;
 }
 
 /** Returns the currently active SQL role/user context, if any. */
 export function getDemoContext(): { role: "user" | "admin" | undefined; userId: string | undefined } {
-  return { role: g.__goalforgeDemoRole, userId: g.__goalforgeDemoUserId };
+  return { role: g.__goForceDemoRole, userId: g.__goForceDemoUserId };
 }
 
 export function setDemoContext(role: "user" | "admin", userId: string | undefined): void {
-  g.__goalforgeDemoRole = role;
-  g.__goalforgeDemoUserId = userId;
+  g.__goForceDemoRole = role;
+  g.__goForceDemoUserId = userId;
 }
 
 async function persistSnapshot(db: PGlite): Promise<void> {
@@ -92,10 +92,10 @@ async function persistSnapshot(db: PGlite): Promise<void> {
 
 export function scheduleDemoSnapshot(db: PGlite): void {
   if (!isDemoPersistenceEnabled()) return;
-  if (g.__goalforgeDemoSnapshotTimer) clearTimeout(g.__goalforgeDemoSnapshotTimer);
+  if (g.__goForceDemoSnapshotTimer) clearTimeout(g.__goForceDemoSnapshotTimer);
   // Long debounce so bursts of writes (e.g. analytics events) dump once.
-  g.__goalforgeDemoSnapshotTimer = setTimeout(() => {
-    g.__goalforgeDemoSnapshotTimer = undefined;
+  g.__goForceDemoSnapshotTimer = setTimeout(() => {
+    g.__goForceDemoSnapshotTimer = undefined;
     void persistSnapshot(db);
   }, 3000);
 }
@@ -143,22 +143,22 @@ async function initializeDemoDb(): Promise<PGlite> {
     cols.set(row.column_name, row.data_type);
     byTable.set(row.table_name, cols);
   }
-  g.__goalforgeDemoColumnTypes = byTable;
+  g.__goForceDemoColumnTypes = byTable;
 
   await persistSnapshot(db);
   return db;
 }
 
 export function getDemoDb(): Promise<PGlite> {
-  if (!g.__goalforgeDemoDb) {
-    g.__goalforgeDemoDb = initializeDemoDb().catch((error) => {
-      g.__goalforgeDemoDb = undefined;
+  if (!g.__goForceDemoDb) {
+    g.__goForceDemoDb = initializeDemoDb().catch((error) => {
+      g.__goForceDemoDb = undefined;
       throw error;
     });
   }
-  return g.__goalforgeDemoDb;
+  return g.__goForceDemoDb;
 }
 
 export function getDemoColumnTypes(): Map<string, Map<string, string>> {
-  return g.__goalforgeDemoColumnTypes ?? new Map();
+  return g.__goForceDemoColumnTypes ?? new Map();
 }

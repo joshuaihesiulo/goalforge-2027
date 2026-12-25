@@ -262,7 +262,7 @@ export function OnboardingWizard({
           tabIndex={-1}
           className="mt-4 font-heading text-2xl font-extrabold leading-tight tracking-tight text-ink outline-none sm:text-[28px]"
         >
-          {!editMode && step === 0 ? "Welcome to GOALFORGE." : current.title}
+          {!editMode && step === 0 ? "Welcome to GO FORCE." : current.title}
         </h1>
         <p className="mt-2 max-w-xl text-[15px] leading-7 text-muted text-wrap-pretty">{current.intro}</p>
 

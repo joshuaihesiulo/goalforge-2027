@@ -1,4 +1,4 @@
--- GOALFORGE 2027 — protect user-edited goal-level plan fields on regeneration
+-- GO FORCE — protect user-edited goal-level plan fields on regeneration
 -- Milestones and tasks already carry user_edited; goal-level text fields
 -- (outcome, success definition, assumptions, obstacles, weekly routine) had no
 -- equivalent guard. Track edits per field so regeneration only refreshes

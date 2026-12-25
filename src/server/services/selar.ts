@@ -169,7 +169,7 @@ export async function handleSelarWebhook(rawBody: string): Promise<SelarWebhookR
         has_reference: Boolean(event.reference),
         has_email: Boolean(event.email),
       });
-      return await finish("ignored", "unmatched_user", "No GOALFORGE account matched this payment");
+      return await finish("ignored", "unmatched_user", "No GO FORCE account matched this payment");
     }
 
     // -----------------------------------------------------------------------

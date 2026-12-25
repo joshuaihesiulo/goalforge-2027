@@ -11,7 +11,7 @@ import { signUpAction } from "@/server/actions/auth";
 
 export const metadata: Metadata = {
   title: "Create your account",
-  description: "Start planning your 2027 goals free with GOALFORGE.",
+  description: "Start planning your 2027 goals free with GO FORCE.",
 };
 
 export default async function SignUpPage({

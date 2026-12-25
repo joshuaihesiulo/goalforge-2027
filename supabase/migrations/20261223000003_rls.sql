@@ -1,4 +1,4 @@
--- GOALFORGE 2027 — row-level security and table privileges
+-- GO FORCE — row-level security and table privileges
 -- Rule: every private row is readable and writable only by its owner
 -- (auth.uid()). Admin and webhook operations use the service role in server code.
 -- IMPORTANT: any future table added to public must revoke default privileges and

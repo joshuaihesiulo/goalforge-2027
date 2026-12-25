@@ -11,7 +11,7 @@ import { signInAction } from "@/server/actions/auth";
 
 export const metadata: Metadata = {
   title: "Log in",
-  description: "Log in to your GOALFORGE 2027 goal planner.",
+  description: "Log in to your GO FORCE goal planner.",
 };
 
 export default async function LoginPage({
@@ -41,7 +41,7 @@ export default async function LoginPage({
       subtitle="Pick up where you left off — your goals, plans and reviews are waiting."
       footer={
         <p>
-          New to GOALFORGE?{" "}
+          New to GO FORCE?{" "}
           <Link href={signupHref} className="font-bold text-ink underline underline-offset-4 hover:decoration-gold">
             Create a free account
           </Link>
