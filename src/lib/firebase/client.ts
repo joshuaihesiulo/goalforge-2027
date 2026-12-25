@@ -457,7 +457,8 @@ export async function ensureFirebaseUserProfile(uid: string, email: string, name
 }
 
 async function setSessionCookie(idToken: string): Promise<void> {
-  const expiresIn = 60 * 60 * 24 * 30 * 1000;
+  // Firebase Admin caps session cookies at 14 days.
+  const expiresIn = 60 * 60 * 24 * 14 * 1000;
   const cookie = await getFirebaseAuth().createSessionCookie(idToken, { expiresIn });
   const { cookies } = await import("next/headers");
   const store = await cookies();
