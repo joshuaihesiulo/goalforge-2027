@@ -33,9 +33,9 @@ export async function proxy(request: NextRequest) {
 
   if (isFirebaseMode()) {
     try {
-      const { FIREBASE_SESSION_COOKIE, getFirebaseAuth } = await import("@/lib/firebase/admin");
+      const { FIREBASE_SESSION_COOKIE, verifyFirebaseSessionCookie } = await import("@/lib/firebase/rest");
       const token = request.cookies.get(FIREBASE_SESSION_COOKIE)?.value;
-      hasUser = Boolean(token && (await getFirebaseAuth().verifySessionCookie(token, true)));
+      hasUser = Boolean(token && (await verifyFirebaseSessionCookie(token)));
     } catch {
       hasUser = false;
     }

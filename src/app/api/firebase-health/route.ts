@@ -18,16 +18,16 @@ export async function GET() {
     privateKeyHasRealNewlines: raw.includes("\n"),
   };
   try {
-    const { getFirebaseAuth } = await import("@/lib/firebase/admin");
-    const users = await getFirebaseAuth().listUsers(1);
-    out.adminAuth = `OK (${users.users.length})`;
+    const { getGoogleAccessToken } = await import("@/lib/firebase/rest");
+    const token = await getGoogleAccessToken();
+    out.adminAuth = `OK (token ${token.length} chars)`;
   } catch (error) {
     out.adminAuth = `ERR: ${error instanceof Error ? error.message : String(error)}`;
   }
   try {
-    const { getFirebaseFirestore } = await import("@/lib/firebase/admin");
-    const doc = await getFirebaseFirestore().collection("app_settings").doc("limits").get();
-    out.firestore = `OK (exists=${doc.exists})`;
+    const { firestoreGetDocument } = await import("@/lib/firebase/rest");
+    const doc = await firestoreGetDocument("app_settings", "limits");
+    out.firestore = `OK (exists=${Boolean(doc)})`;
   } catch (error) {
     out.firestore = `ERR: ${error instanceof Error ? error.message : String(error)}`;
   }

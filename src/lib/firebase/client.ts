@@ -1,7 +1,16 @@
 import "server-only";
-import { FieldPath } from "firebase-admin/firestore";
 import type { User } from "@supabase/supabase-js";
-import { FIREBASE_SESSION_COOKIE, getFirebaseAuth, getFirebaseFirestore } from "./admin";
+import {
+  FIREBASE_SESSION_COOKIE,
+  createFirebaseSessionCookie,
+  firebaseAdminDeleteUser,
+  firebaseAdminUpdatePassword,
+  firebaseRestAuth,
+  firestoreDeleteDocument,
+  firestoreListDocuments,
+  firestoreSetDocument,
+  verifyFirebaseSessionCookie,
+} from "./rest";
 import {
   docKeyFor,
   matchesFilters,
@@ -176,17 +185,15 @@ export class FirebaseQueryBuilder implements PromiseLike<Result> {
   }
 
   private async fetchScoped(): Promise<{ key: string; row: Row }[]> {
-    const db = getFirebaseFirestore();
-    let query: ReturnType<typeof db.collection> | ReturnType<ReturnType<typeof db.collection>["where"]> = db.collection(this.table);
-    if (this.role === "user") {
-      if (this.table === "profiles") {
-        query = query.where(FieldPath.documentId(), "==", this.userId ?? "");
-      } else if (this.table !== "analytics_events" && this.table !== "app_settings" && this.table !== "webhook_events" && this.table !== "admin_audit_events") {
-        query = query.where("user_id", "==", this.userId ?? "");
+    const docs = await firestoreListDocuments(this.table);
+    if (this.role !== "user") return docs;
+    return docs.filter((d) => {
+      if (this.table === "profiles") return d.key === this.userId;
+      if (this.table === "analytics_events" || this.table === "app_settings" || this.table === "webhook_events" || this.table === "admin_audit_events") {
+        return true;
       }
-    }
-    const snap = await query.get();
-    return snap.docs.map((d) => ({ key: d.id, row: { ...(d.data() as Row), id: d.data().id ?? d.id } }));
+      return d.row.user_id === this.userId;
+    });
   }
 
   private async run(): Promise<Result> {
@@ -197,8 +204,6 @@ export class FirebaseQueryBuilder implements PromiseLike<Result> {
       if (this.role === "user" && (this.table === "payments" || this.table === "entitlements") && this.op !== "select") {
         return this.deny();
       }
-      const db = getFirebaseFirestore();
-
       if (this.op === "insert" || this.op === "upsert") {
         if (this.role === "user" && this.table !== "payment_intents" && this.table !== "analytics_events" && this.table !== "ai_generations" && !["onboarding_responses", "goals", "milestones", "tasks", "progress_updates", "check_ins", "plan_drafts", "ai_conversations", "ai_messages", "notification_settings"].includes(this.table)) {
           return this.deny();
@@ -216,7 +221,7 @@ export class FirebaseQueryBuilder implements PromiseLike<Result> {
             else if (!row.id && SINGLE_USER_KEY_TABLES.has(this.table)) key = String(row.user_id);
           }
           row.id = row.id ?? key;
-          await db.collection(this.table).doc(key).set(row, { merge: this.op === "upsert" });
+          await firestoreSetDocument(this.table, key, row);
           out.push(row);
         }
         return resultFromRows(out, this.shape);
@@ -234,14 +239,14 @@ export class FirebaseQueryBuilder implements PromiseLike<Result> {
         const updated: Row[] = [];
         for (const match of scoped.filter((s) => matchesFilters(s.row, this.filters))) {
           const next = cleanRow({ ...match.row, ...patch });
-          await db.collection(this.table).doc(match.key).set(next, { merge: true });
+          await firestoreSetDocument(this.table, match.key, next);
           updated.push(next);
         }
         return resultFromRows(updated, this.shape);
       }
       if (this.op === "delete") {
         for (const match of scoped.filter((s) => matchesFilters(s.row, this.filters))) {
-          await db.collection(this.table).doc(match.key).delete();
+          await firestoreDeleteDocument(this.table, match.key);
         }
         return resultFromRows([], this.shape);
       }
@@ -400,18 +405,6 @@ export class FirebaseClient {
   }
 }
 
-const FIREBASE_AUTH_API = "https://identitytoolkit.googleapis.com/v1/accounts";
-
-async function restAuth(action: string, body: Record<string, unknown>): Promise<{ idToken?: string; localId?: string; error?: { message?: string } }> {
-  const apiKey = process.env.FIREBASE_API_KEY?.trim() ?? "";
-  const response = await fetch(`${FIREBASE_AUTH_API}:${action}?key=${encodeURIComponent(apiKey)}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  return (await response.json()) as { idToken?: string; localId?: string; error?: { message?: string } };
-}
-
 let settingsSeeded = false;
 
 /** Mirrors the handle_new_user trigger and default settings seed for Firestore. */
@@ -459,7 +452,7 @@ export async function ensureFirebaseUserProfile(uid: string, email: string, name
 async function setSessionCookie(idToken: string): Promise<void> {
   // Firebase Admin caps session cookies at 14 days.
   const expiresIn = 60 * 60 * 24 * 14 * 1000;
-  const cookie = await getFirebaseAuth().createSessionCookie(idToken, { expiresIn });
+  const cookie = await createFirebaseSessionCookie(idToken, expiresIn);
   const { cookies } = await import("next/headers");
   const store = await cookies();
   store.set(FIREBASE_SESSION_COOKIE, cookie, {
@@ -506,24 +499,10 @@ class FirebaseAuth {
       const store = await cookies();
       const token = store.get(FIREBASE_SESSION_COOKIE)?.value;
       if (!token) return { data: { user: null }, error: null };
-      const decoded = await getFirebaseAuth().verifySessionCookie(token, true);
-      await ensureFirebaseUserProfile(decoded.uid, decoded.email ?? "", decoded.name ?? "");
-      return {
-        data: {
-          user: {
-            id: decoded.uid,
-            aud: "authenticated",
-            role: "authenticated",
-            email: decoded.email ?? null,
-            email_confirmed_at: new Date(decoded.auth_time * 1000).toISOString(),
-            user_metadata: { display_name: decoded.name ?? "" },
-            app_metadata: { provider: "email", providers: ["email"] },
-            created_at: new Date(decoded.auth_time * 1000).toISOString(),
-            updated_at: new Date().toISOString(),
-          } as User,
-        },
-        error: null,
-      };
+      const decoded = await verifyFirebaseSessionCookie(token);
+      if (!decoded) return { data: { user: null }, error: null };
+      await ensureFirebaseUserProfile(decoded.uid, decoded.email, decoded.name);
+      return { data: { user: makeUser(decoded.uid, decoded.email, decoded.name) }, error: null };
     } catch {
       return { data: { user: null }, error: null };
     }
@@ -534,16 +513,11 @@ class FirebaseAuth {
     if (!email || params.password.length < 8) {
       return { data: { user: null, session: null }, error: authError("Invalid email or password.") };
     }
-    const result = await restAuth("signUp", { email, password: params.password, returnSecureToken: true });
+    const result = await firebaseRestAuth("signUp", { email, password: params.password, returnSecureToken: true });
     if (!result.idToken || !result.localId) {
       return { data: { user: null, session: null }, error: authError(result.error?.message ?? "Sign up failed") };
     }
     const name = String(params.options?.data?.display_name ?? email.split("@")[0]);
-    try {
-      await getFirebaseAuth().updateUser(result.localId, { displayName: name });
-    } catch {
-      // Display name is optional; profile creation still uses the fallback.
-    }
     await ensureFirebaseUserProfile(result.localId, email, name);
     await setSessionCookie(result.idToken);
     const user = makeUser(result.localId, email, name);
@@ -551,7 +525,7 @@ class FirebaseAuth {
   }
 
   async signInWithPassword(params: { email: string; password: string }) {
-    const result = await restAuth("signInWithPassword", {
+    const result = await firebaseRestAuth("signInWithPassword", {
       email: params.email.trim(),
       password: params.password,
       returnSecureToken: true,
@@ -565,7 +539,7 @@ class FirebaseAuth {
     let name = "";
     if (existing) {
       try {
-        name = (await getFirebaseAuth().verifySessionCookie(existing, true)).name ?? "";
+        name = (await verifyFirebaseSessionCookie(existing))?.name ?? "";
       } catch {
         // ignore
       }
@@ -588,7 +562,7 @@ class FirebaseAuth {
 
   async resetPasswordForEmail(email: string): Promise<{ error: unknown }> {
     try {
-      const result = await restAuth("sendOobCode", {
+      const result = await firebaseRestAuth("sendOobCode", {
         requestType: "PASSWORD_RESET",
         email,
         apiKey: process.env.FIREBASE_API_KEY?.trim() ?? "",
@@ -601,11 +575,12 @@ class FirebaseAuth {
 
   async updateUser(params: { password?: string }): Promise<{ data: { user: User | null }; error: unknown }> {
     if (this.role !== "user" || !this.userId) return { data: { user: null }, error: authError("Not authenticated") };
-    if (!params.password || params.password.length < 8) {
+    const password = params.password;
+    if (!password || password.length < 8) {
       return { data: { user: null }, error: authError("Password must be at least 8 characters") };
     }
     try {
-      await getFirebaseAuth().updateUser(this.userId, { password: params.password });
+      await firebaseAdminUpdatePassword(this.userId, password);
       return { data: { user: { id: this.userId } as User }, error: null };
     } catch (error) {
       return { data: { user: null }, error };
@@ -616,7 +591,7 @@ class FirebaseAuth {
     deleteUser: async (userId: string): Promise<{ data: { user: null }; error: unknown }> => {
       if (this.role !== "admin") return { data: { user: null }, error: authError("Admin only", "permission-denied") };
       try {
-        await getFirebaseAuth().deleteUser(userId);
+        await firebaseAdminDeleteUser(userId);
         const adminClient = new FirebaseClient("admin", null);
         const { data: profile } = await adminClient.from("profiles").select("email").eq("id", userId).maybeSingle();
         await adminClient.from("profiles").delete().eq("id", userId);
