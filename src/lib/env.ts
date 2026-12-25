@@ -16,21 +16,36 @@ export function getPublicSupabaseEnv(): PublicSupabaseEnv {
 const DEMO_PLACEHOLDER_URL = "http://demo.goal-force.local";
 const DEMO_PLACEHOLDER_ANON_KEY = "local-demo-anon-key";
 
+export function isFirebaseConfigured(): boolean {
+  return Boolean(
+    process.env.FIREBASE_PROJECT_ID?.trim() &&
+      process.env.FIREBASE_CLIENT_EMAIL?.trim() &&
+      process.env.FIREBASE_PRIVATE_KEY?.trim() &&
+      process.env.FIREBASE_API_KEY?.trim(),
+  );
+}
+
+/** Opt-in Firebase (Auth + Firestore) backend. Disabled by default. */
+export function isFirebaseMode(): boolean {
+  const flag = process.env.DATABASE_PROVIDER?.trim().toLowerCase();
+  return flag === "firebase" || (flag === "" && isFirebaseConfigured());
+}
+
 /**
- * Keyless local demo mode activates automatically when Supabase credentials
- * are absent, so the full UI can be tested offline. Set GOALFORGE_DEMO=0 to
- * require real credentials.
+ * Keyless local demo mode activates automatically when neither Supabase nor
+ * Firebase credentials are present, so the full UI can be tested offline.
+ * Set GOALFORGE_DEMO=0 to require real credentials.
  */
 export function isDemoMode(): boolean {
   const flag = process.env.GOALFORGE_DEMO?.trim().toLowerCase();
   if (flag === "0" || flag === "false" || flag === "off") return false;
   if (flag === "1" || flag === "true" || flag === "on") return true;
-  const { url, anonKey } = getPublicSupabaseEnv();
-  return !(url && anonKey);
+  if (isFirebaseMode() || (getPublicSupabaseEnv().url && getPublicSupabaseEnv().anonKey)) return false;
+  return true;
 }
 
 export function isSupabaseConfigured(): boolean {
-  if (isDemoMode()) return true;
+  if (isFirebaseMode() || isDemoMode()) return true;
   const { url, anonKey } = getPublicSupabaseEnv();
   return Boolean(url && anonKey);
 }
@@ -38,7 +53,7 @@ export function isSupabaseConfigured(): boolean {
 export function requirePublicSupabaseEnv(): PublicSupabaseEnv {
   const env = getPublicSupabaseEnv();
   if (env.url && env.anonKey) return env;
-  if (isDemoMode()) {
+  if (isFirebaseMode() || isDemoMode()) {
     return { url: DEMO_PLACEHOLDER_URL, anonKey: DEMO_PLACEHOLDER_ANON_KEY };
   }
   throw new Error("SUPABASE_NOT_CONFIGURED");

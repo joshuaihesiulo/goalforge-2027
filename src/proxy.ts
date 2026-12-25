@@ -1,6 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { getPublicSupabaseEnv, isDemoMode } from "@/lib/env";
+import { getPublicSupabaseEnv, isDemoMode, isFirebaseMode } from "@/lib/env";
 import { DEMO_SESSION_COOKIE, readDemoSession } from "@/lib/demo/session";
 
 const PROTECTED_PREFIXES = [
@@ -31,7 +31,15 @@ export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
   let hasUser = false;
 
-  if (isDemoMode()) {
+  if (isFirebaseMode()) {
+    try {
+      const { FIREBASE_SESSION_COOKIE, getFirebaseAuth } = await import("@/lib/firebase/admin");
+      const token = request.cookies.get(FIREBASE_SESSION_COOKIE)?.value;
+      hasUser = Boolean(token && (await getFirebaseAuth().verifySessionCookie(token, true)));
+    } catch {
+      hasUser = false;
+    }
+  } else if (isDemoMode()) {
     hasUser = Boolean(readDemoSession(request.cookies.get(DEMO_SESSION_COOKIE)?.value));
   } else {
     const { url, anonKey } = getPublicSupabaseEnv();

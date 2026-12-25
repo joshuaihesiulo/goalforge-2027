@@ -1,6 +1,6 @@
 import "server-only";
 import { GoogleGenAI } from "@google/genai";
-import { getServerEnv, isDemoMode } from "@/lib/env";
+import { getServerEnv, isDemoMode, isFirebaseMode } from "@/lib/env";
 import { getDemoAiProvider } from "@/lib/demo/ai";
 import { AiError, type AiProvider, type JsonGenerationRequest, type TextGenerationRequest } from "./types";
 
@@ -132,7 +132,7 @@ export class GeminiProvider implements AiProvider {
 }
 
 export function getAiProvider(): AiProvider {
-  if (isDemoMode()) return getDemoAiProvider();
+  if (isDemoMode() && !isFirebaseMode()) return getDemoAiProvider();
   const { geminiApiKey, geminiModel } = getServerEnv();
   return new GeminiProvider({ apiKey: geminiApiKey, model: geminiModel });
 }

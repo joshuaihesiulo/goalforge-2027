@@ -1,6 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
+import { isDemoMode } from "@/lib/env";
+import { DEMO_ONBOARDING_COOKIE, readDemoOnboarding, signDemoOnboarding } from "@/lib/demo/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { allStrings, bool, formError, formSuccess, str, zodFailure, type FormState } from "@/lib/forms";
 import { log, errorMessage } from "@/lib/server/logger";
@@ -64,6 +67,23 @@ export async function saveOnboardingAction(_prev: FormState, formData: FormData)
       .from("onboarding_responses")
       .upsert(payload, { onConflict: "user_id" });
     if (saveError) throw saveError;
+
+    if (isDemoMode()) {
+      try {
+        const store = await cookies();
+        const existingCookie = readDemoOnboarding(store.get(DEMO_ONBOARDING_COOKIE)?.value);
+        store.set(
+          DEMO_ONBOARDING_COOKIE,
+          signDemoOnboarding({
+            onboardedAt: complete ? now : (existingCookie?.onboardedAt ?? ""),
+            answers: { ...(existingCookie?.answers ?? {}), ...data },
+          }),
+          { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 30 },
+        );
+      } catch {
+        // Cookie writes are only allowed in Server Actions.
+      }
+    }
 
     if (complete) {
       const { data: profile, error: profileError } = await supabase

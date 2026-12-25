@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
 import { Logo } from "@/components/brand/Logo";
 import { OnboardingWizard, type OnboardingInitial } from "@/components/onboarding/OnboardingWizard";
+import { isDemoMode } from "@/lib/env";
+import { DEMO_ONBOARDING_COOKIE, readDemoOnboarding } from "@/lib/demo/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { safeNextPath } from "@/lib/site-url";
 import { getCurrentUser, getCurrentProfile } from "@/server/auth";
@@ -47,15 +50,29 @@ export default async function OnboardingPage({
     .maybeSingle();
   const row = (data as OnboardingRow | null) ?? null;
 
+  // In keyless demo mode on Vercel, each serverless function has its own
+  // in-memory DB; the signed onboarding cookie restores answers across them.
+  let demoAnswers: Record<string, unknown> | null = null;
+  if (isDemoMode()) {
+    const store = await cookies();
+    demoAnswers = readDemoOnboarding(store.get(DEMO_ONBOARDING_COOKIE)?.value)?.answers ?? null;
+  }
+
   const initial: OnboardingInitial = {
-    areas: row?.areas ?? [],
-    ambitions: row?.ambitions ?? "",
-    motivation: row?.motivation ?? "",
-    experience_level: row?.experience_level ?? "",
-    weekly_minutes: row?.weekly_minutes === null || row?.weekly_minutes === undefined ? "" : String(row.weekly_minutes),
-    resources: row?.resources ?? "",
-    obstacles: row?.obstacles ?? [],
-    obstacle_other: row?.obstacle_other ?? "",
+    areas: (demoAnswers?.areas as string[] | undefined) ?? row?.areas ?? [],
+    ambitions: (demoAnswers?.ambitions as string | undefined) ?? row?.ambitions ?? "",
+    motivation: (demoAnswers?.motivation as string | undefined) ?? row?.motivation ?? "",
+    experience_level: (demoAnswers?.experience_level as string | undefined) ?? row?.experience_level ?? "",
+    weekly_minutes:
+      ((demoAnswers?.weekly_minutes as string | number | null | undefined) !== undefined &&
+      (demoAnswers?.weekly_minutes as string | number | null) !== null
+        ? String(demoAnswers?.weekly_minutes)
+        : row?.weekly_minutes === null || row?.weekly_minutes === undefined
+          ? ""
+          : String(row.weekly_minutes)),
+    resources: (demoAnswers?.resources as string | undefined) ?? row?.resources ?? "",
+    obstacles: (demoAnswers?.obstacles as string[] | undefined) ?? row?.obstacles ?? [],
+    obstacle_other: (demoAnswers?.obstacle_other as string | undefined) ?? row?.obstacle_other ?? "",
   };
 
   return (

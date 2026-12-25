@@ -2,7 +2,7 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
-import { isDemoMode, requirePublicSupabaseEnv } from "@/lib/env";
+import { isDemoMode, isFirebaseMode, requirePublicSupabaseEnv } from "@/lib/env";
 import { createDemoClient } from "@/lib/demo/client";
 
 /**
@@ -11,6 +11,12 @@ import { createDemoClient } from "@/lib/demo/client";
  * PGlite-backed local client with the same RLS policies.
  */
 export async function createSupabaseServerClient() {
+  if (isFirebaseMode()) {
+    const { createFirebaseClient } = await import("@/lib/firebase/client");
+    const client = createFirebaseClient("user", null);
+    const { data } = await client.auth.getUser();
+    return createFirebaseClient("user", data.user?.id ?? null) as unknown as SupabaseClient;
+  }
   if (isDemoMode()) {
     const demo = createDemoClient("user", null);
     const { data } = await demo.auth.getUser();

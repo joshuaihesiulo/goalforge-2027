@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import type { EmailOtpType } from "@supabase/supabase-js";
-import { isDemoMode, requirePublicSupabaseEnv } from "@/lib/env";
+import { isDemoMode, isFirebaseMode, requirePublicSupabaseEnv } from "@/lib/env";
 import { safeNextPath } from "@/lib/site-url";
 
 /**
@@ -16,7 +16,7 @@ export async function GET(request: NextRequest) {
   const type = searchParams.get("type");
   const next = safeNextPath(searchParams.get("next"), "/home");
 
-  if (isDemoMode()) {
+  if (isDemoMode() || isFirebaseMode()) {
     return NextResponse.redirect(new URL(next, request.url));
   }
 
