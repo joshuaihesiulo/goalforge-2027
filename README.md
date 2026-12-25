@@ -102,7 +102,7 @@ update public.profiles set role = 'admin' where email = 'you@example.com';
 
 ## 6. Email reminders & cron
 
-`vercel.json` schedules `/api/cron/reminders` hourly (`0 * * * *`), protected by `CRON_SECRET` as a Bearer token. Reminder delivery is idempotent via `reminder_deliveries`. Email reminders require `RESEND_API_KEY`, `EMAIL_FROM` (verified sender domain) and the paid entitlement's `emailReminders` setting; in-app notifications work on every tier. **Hourly Vercel Cron requires a Pro plan** — on Hobby, change the schedule or run an external scheduler.
+`vercel.json` schedules `/api/cron/reminders` daily at 08:00 UTC (`0 8 * * *`, compatible with Vercel Hobby), protected by `CRON_SECRET` as a Bearer token. Reminder delivery is idempotent via `reminder_deliveries`. Email reminders require `RESEND_API_KEY`, `EMAIL_FROM` (verified sender domain) and the paid entitlement's `emailReminders` setting; in-app notifications work on every tier. **Hourly reminders require Vercel Pro** — change the schedule to `0 * * * *` after upgrading or run an external scheduler.
 
 ---
 
