@@ -4,11 +4,11 @@ import type { PGlite } from "@electric-sql/pglite";
 
 export const DEMO_USER_ID = "10000000-0000-4000-8000-000000000001";
 export const DEMO_SECOND_USER_ID = "10000000-0000-4000-8000-000000000002";
-export const DEMO_EMAIL = "demo@goforce.local";
+export const DEMO_EMAIL = "demo@goal-force.local";
 export const DEMO_PASSWORD = "demo1234";
 
 export function hashDemoPassword(password: string): string {
-  return scryptSync(password, "go-force-demo", 32).toString("hex");
+  return scryptSync(password, "goal-force-demo", 32).toString("hex");
 }
 
 export function verifyDemoPassword(password: string, hash: string): boolean {
@@ -32,7 +32,7 @@ export async function seedDemoData(db: PGlite): Promise<void> {
       hash,
       JSON.stringify({ display_name: "Ada" }),
       DEMO_SECOND_USER_ID,
-      "tunde@goforce.local",
+      "tunde@goal-force.local",
       JSON.stringify({ display_name: "Tunde" }),
     ],
   );
@@ -174,7 +174,7 @@ export async function seedDemoData(db: PGlite): Promise<void> {
        'Your savings transfer and About page section are due today.', '/today'),
       ('${DEMO_USER_ID}', 'weekly_checkin', 'Weekly check-in is open',
        'Take 3 minutes to review what went well and what to adjust.', '/reviews'),
-      ('${DEMO_USER_ID}', 'system', 'Welcome to GO FORCE',
+      ('${DEMO_USER_ID}', 'system', 'Welcome to GOAL-FORCE 2027',
        'This is a local demo workspace. Explore the plans, tasks and reviews.', '/home');
 
     insert into public.payments
@@ -187,7 +187,7 @@ export async function seedDemoData(db: PGlite): Promise<void> {
     values ('${DEMO_USER_ID}', 'gf_11111111-1111-4111-8111-111111111111', 'completed', now() - interval '13 days');
 
     insert into public.entitlements (user_id, product_key, status, source, payment_id, notes)
-    values ('${DEMO_USER_ID}', 'go_force', 'active', 'promo', '50000000-0000-4000-8000-000000000001',
+    values ('${DEMO_USER_ID}', 'goal_force_2027', 'active', 'promo', '50000000-0000-4000-8000-000000000001',
             'Demo entitlement so all AI and paid features can be tested');
 
     insert into public.webhook_events (provider, event_id, event_type, status, received_at, processed_at)
@@ -197,7 +197,7 @@ export async function seedDemoData(db: PGlite): Promise<void> {
     values ('${DEMO_USER_ID}', 'entitlement_granted', '${DEMO_USER_ID}', '{"source":"demo_seed"}'::jsonb);
 
     insert into public.app_settings (key, value)
-    values ('edition', '{"year":2027,"productKey":"go_force","title":"GO FORCE","priceMinor":1500000,"currency":"NGN"}'::jsonb)
+    values ('edition', '{"year":2027,"productKey":"goal_force_2027","title":"GOAL-FORCE 2027","priceMinor":1500000,"currency":"NGN"}'::jsonb)
     on conflict (key) do update set value = excluded.value;
 
     insert into public.plan_drafts (id, user_id, goal_id, mode, payload, status)

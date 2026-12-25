@@ -181,11 +181,11 @@ describe("access limits and entitlements", () => {
   });
 
   it("checks entitlements and caps", () => {
-    const active = { product_key: "go_force", status: "active" as const, expires_at: null };
+    const active = { product_key: "goal_force_2027", status: "active" as const, expires_at: null };
     expect(isEntitlementActive(active)).toBe(true);
     expect(isEntitlementActive({ ...active, status: "revoked" })).toBe(false);
     expect(isEntitlementActive({ ...active, product_key: "goalforge_2028" })).toBe(false);
-    expect(isEntitlementActive({ ...active, expires_at: "2026-01-01T00:00:00Z" }, "go_force", new Date("2026-06-01"))).toBe(false);
+    expect(isEntitlementActive({ ...active, expires_at: "2026-01-01T00:00:00Z" }, "goal_force_2027", new Date("2026-06-01"))).toBe(false);
     expect(hasReachedLimit(3, 2)).toBe(false);
     expect(hasReachedLimit(3, 3)).toBe(true);
     expect(hasReachedLimit(null, 999)).toBe(false);

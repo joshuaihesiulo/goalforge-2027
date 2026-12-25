@@ -14,7 +14,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   if (!profile) {
     return (
       <div className="mx-auto flex min-h-dvh max-w-lg flex-col items-center justify-center px-6 text-center">
-        <p className="eyebrow text-muted">GO FORCE</p>
+        <p className="eyebrow text-muted">GOAL-FORCE 2027</p>
         <h1 className="mt-3 font-heading text-2xl font-extrabold text-ink">We couldn&apos;t load your profile</h1>
         <p className="mt-2 text-sm leading-6 text-muted">
           Your account is signed in, but its profile record is missing. This usually means the database migrations

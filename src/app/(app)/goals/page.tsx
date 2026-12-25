@@ -160,7 +160,7 @@ export default async function GoalsPage({
       {showNudge && !viewArchived ? (
         <Alert tone="warning" title="Reality check: you have a lot marked high priority">
           {highPriorityCount} active goals are marked high priority. Consider lowering the priority on one or two so your
-          weekly plan stays realistic — GO FORCE won&apos;t stop you, it&apos;s just a nudge.
+          weekly plan stays realistic — GOAL-FORCE won&apos;t stop you, it&apos;s just a nudge.
         </Alert>
       ) : null}
 

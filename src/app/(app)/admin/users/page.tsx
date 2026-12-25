@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Users — Admin",
-  description: "Search and manage GO FORCE accounts.",
+  description: "Search and manage GOAL-FORCE accounts.",
   robots: { index: false, follow: false },
 };
 

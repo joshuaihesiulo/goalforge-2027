@@ -13,7 +13,7 @@ export function getPublicSupabaseEnv(): PublicSupabaseEnv {
   };
 }
 
-const DEMO_PLACEHOLDER_URL = "http://demo.goforce.local";
+const DEMO_PLACEHOLDER_URL = "http://demo.goal-force.local";
 const DEMO_PLACEHOLDER_ANON_KEY = "local-demo-anon-key";
 
 /**

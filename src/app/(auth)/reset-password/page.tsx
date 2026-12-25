@@ -9,7 +9,7 @@ import { updatePasswordAction } from "@/server/actions/auth";
 
 export const metadata: Metadata = {
   title: "Choose a new password",
-  description: "Set a new password for your GO FORCE account.",
+  description: "Set a new password for your GOAL-FORCE 2027 account.",
   robots: { index: false, follow: false },
 };
 

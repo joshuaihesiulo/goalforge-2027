@@ -1,4 +1,4 @@
--- GO FORCE — functions and triggers
+-- GOAL-FORCE 2027 — functions and triggers
 
 -- ---------------------------------------------------------------------------
 -- updated_at maintenance

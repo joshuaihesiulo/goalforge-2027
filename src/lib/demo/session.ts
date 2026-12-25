@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 export const DEMO_SESSION_COOKIE = "gf_demo_session";
-const DEMO_SECRET = "go-force-local-demo-session-v1";
+const DEMO_SECRET = "goal-force-local-demo-session-v1";
 
 export function signDemoSession(userId: string): string {
   const sig = createHmac("sha256", DEMO_SECRET).update(userId).digest("hex");

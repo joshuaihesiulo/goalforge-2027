@@ -23,23 +23,23 @@ const appUrl = process.env.NEXT_PUBLIC_APP_URL?.trim() || "http://localhost:3000
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl),
   title: {
-    default: "GO FORCE — Your Personal Goal Planner",
-    template: "%s · GO FORCE",
+    default: "GOAL-FORCE 2027 — Your Personal Goal Planner",
+    template: "%s · GOAL-FORCE 2027",
   },
   description:
-    "Set meaningful goals, build a practical plan, take action and track your progress. GO FORCE is your personal goal planner for the year ahead.",
-  applicationName: "GO FORCE",
+    "Set meaningful goals, build a practical plan, take action and track your progress. GOAL-FORCE 2027 is your personal goal planner for the year ahead.",
+  applicationName: "GOAL-FORCE 2027",
   keywords: ["goal planner", "personal goals", "action plan", "2027 planner", "goal tracking", "weekly review"],
-  authors: [{ name: "GO FORCE" }],
+  authors: [{ name: "GOAL-FORCE" }],
   openGraph: {
     type: "website",
-    siteName: "GO FORCE",
-    title: "GO FORCE — Your Personal Goal Planner",
+    siteName: "GOAL-FORCE 2027",
+    title: "GOAL-FORCE 2027 — Your Personal Goal Planner",
     description: "Plan. Organise. Achieve. Set goals, build practical plans and track your progress.",
   },
   twitter: {
     card: "summary",
-    title: "GO FORCE — Your Personal Goal Planner",
+    title: "GOAL-FORCE 2027 — Your Personal Goal Planner",
     description: "Plan. Organise. Achieve. Set goals, build practical plans and track your progress.",
   },
   robots: { index: true, follow: true },

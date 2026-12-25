@@ -10,7 +10,7 @@ import { getAccessContext } from "@/server/services/access";
 
 export const metadata: Metadata = {
   title: "Confirming your payment",
-  description: "Confirming your GO FORCE full-access payment.",
+  description: "Confirming your GOAL-FORCE 2027 full-access payment.",
   robots: { index: false, follow: false },
 };
 

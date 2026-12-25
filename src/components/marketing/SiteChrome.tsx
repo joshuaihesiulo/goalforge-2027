@@ -97,7 +97,7 @@ export function SiteFooter({ supportEmail = "support@example.com" }: { supportEm
           </div>
         </div>
         <div className="mt-10 flex flex-col gap-2 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026–2027 GO FORCE. The 2027 edition. Made for everyday goals.</p>
+          <p>© 2026–2027 GOAL-FORCE. The 2027 edition. Made for everyday goals.</p>
           <p>Your private goals and notes stay yours. They are never shown to administrators by default.</p>
         </div>
       </div>

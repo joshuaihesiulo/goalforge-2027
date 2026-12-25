@@ -34,7 +34,7 @@ export function AuthShell({
         </div>
 
         <div className="relative max-w-md py-12">
-          <p className="eyebrow text-gold">GO FORCE</p>
+          <p className="eyebrow text-gold">GOAL-FORCE 2027</p>
           <p className="mt-5 font-heading text-[38px] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">
             Plan. Organise.
             <br />

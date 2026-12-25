@@ -2,7 +2,7 @@ import Link from "next/link";
 import clsx from "clsx";
 
 /**
- * GO FORCE mark: two offset, angular, forward-moving arrow strokes.
+ * GOAL-FORCE mark: two offset, angular, forward-moving arrow strokes.
  * Deliberately irregular — the upper stroke rises in two uneven steps and the
  * lower stroke follows with its own kink, both pointing up and to the right.
  */
@@ -68,7 +68,7 @@ export function Logo({
               tone === "dark" ? "text-ink" : "text-white",
             )}
           >
-            GO FORCE
+            GOAL-FORCE
           </span>
           <span
             className={clsx(
@@ -86,7 +86,7 @@ export function Logo({
 
   if (!href) return content;
   return (
-    <Link href={href} aria-label="GO FORCE — home" className="inline-flex rounded-lg">
+    <Link href={href} aria-label="GOAL-FORCE 2027 — home" className="inline-flex rounded-lg">
       {content}
     </Link>
   );

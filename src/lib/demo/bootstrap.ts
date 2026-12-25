@@ -46,12 +46,12 @@ export const DEMO_BOOTSTRAP_SQL = `
 `;
 
 type DemoGlobal = {
-  __goForceDemoDb?: Promise<PGlite>;
-  __goForceDemoQueue?: Promise<unknown>;
-  __goForceDemoSnapshotTimer?: ReturnType<typeof setTimeout>;
-  __goForceDemoColumnTypes?: Map<string, Map<string, string>>;
-  __goForceDemoRole?: "user" | "admin";
-  __goForceDemoUserId?: string;
+  __goalForceDemoDb?: Promise<PGlite>;
+  __goalForceDemoQueue?: Promise<unknown>;
+  __goalForceDemoSnapshotTimer?: ReturnType<typeof setTimeout>;
+  __goalForceDemoColumnTypes?: Map<string, Map<string, string>>;
+  __goalForceDemoRole?: "user" | "admin";
+  __goalForceDemoUserId?: string;
 };
 
 const g = globalThis as typeof globalThis & DemoGlobal;
@@ -63,20 +63,20 @@ export function isDemoPersistenceEnabled(): boolean {
 
 /** Serializes role switching + queries on the single PGlite connection. */
 export async function withDemoLock<T>(fn: () => Promise<T>): Promise<T> {
-  const previous = g.__goForceDemoQueue ?? Promise.resolve();
+  const previous = g.__goalForceDemoQueue ?? Promise.resolve();
   const next = previous.then(fn, fn);
-  g.__goForceDemoQueue = next.catch(() => undefined);
+  g.__goalForceDemoQueue = next.catch(() => undefined);
   return next;
 }
 
 /** Returns the currently active SQL role/user context, if any. */
 export function getDemoContext(): { role: "user" | "admin" | undefined; userId: string | undefined } {
-  return { role: g.__goForceDemoRole, userId: g.__goForceDemoUserId };
+  return { role: g.__goalForceDemoRole, userId: g.__goalForceDemoUserId };
 }
 
 export function setDemoContext(role: "user" | "admin", userId: string | undefined): void {
-  g.__goForceDemoRole = role;
-  g.__goForceDemoUserId = userId;
+  g.__goalForceDemoRole = role;
+  g.__goalForceDemoUserId = userId;
 }
 
 async function persistSnapshot(db: PGlite): Promise<void> {
@@ -92,10 +92,10 @@ async function persistSnapshot(db: PGlite): Promise<void> {
 
 export function scheduleDemoSnapshot(db: PGlite): void {
   if (!isDemoPersistenceEnabled()) return;
-  if (g.__goForceDemoSnapshotTimer) clearTimeout(g.__goForceDemoSnapshotTimer);
+  if (g.__goalForceDemoSnapshotTimer) clearTimeout(g.__goalForceDemoSnapshotTimer);
   // Long debounce so bursts of writes (e.g. analytics events) dump once.
-  g.__goForceDemoSnapshotTimer = setTimeout(() => {
-    g.__goForceDemoSnapshotTimer = undefined;
+  g.__goalForceDemoSnapshotTimer = setTimeout(() => {
+    g.__goalForceDemoSnapshotTimer = undefined;
     void persistSnapshot(db);
   }, 3000);
 }
@@ -143,22 +143,22 @@ async function initializeDemoDb(): Promise<PGlite> {
     cols.set(row.column_name, row.data_type);
     byTable.set(row.table_name, cols);
   }
-  g.__goForceDemoColumnTypes = byTable;
+  g.__goalForceDemoColumnTypes = byTable;
 
   await persistSnapshot(db);
   return db;
 }
 
 export function getDemoDb(): Promise<PGlite> {
-  if (!g.__goForceDemoDb) {
-    g.__goForceDemoDb = initializeDemoDb().catch((error) => {
-      g.__goForceDemoDb = undefined;
+  if (!g.__goalForceDemoDb) {
+    g.__goalForceDemoDb = initializeDemoDb().catch((error) => {
+      g.__goalForceDemoDb = undefined;
       throw error;
     });
   }
-  return g.__goForceDemoDb;
+  return g.__goalForceDemoDb;
 }
 
 export function getDemoColumnTypes(): Map<string, Map<string, string>> {
-  return g.__goForceDemoColumnTypes ?? new Map();
+  return g.__goalForceDemoColumnTypes ?? new Map();
 }

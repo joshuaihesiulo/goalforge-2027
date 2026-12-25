@@ -88,7 +88,7 @@ export default async function SettingsPage() {
       <PageHeader
         eyebrow="Your account"
         title="Settings"
-        description="Update how GO FORCE greets you, which time zone it plans in, what reminders you receive and how your data is handled."
+        description="Update how GOAL-FORCE greets you, which time zone it plans in, what reminders you receive and how your data is handled."
         actions={
           <Link href="/onboarding?edit=1" className={buttonClasses("outline", "md")}>
             <Sparkles aria-hidden className="h-4 w-4" />

@@ -137,6 +137,7 @@ export function AppShell({
                     <li key={item.href}>
                       <Link
                         href={item.href}
+                        prefetch
                         aria-current={active ? "page" : undefined}
                         className={clsx(
                           "flex items-center gap-3 rounded-lg px-3 py-2.5 text-[14.5px] font-bold transition-colors",
@@ -312,6 +313,7 @@ export function AppShell({
                           <li key={item.href}>
                             <Link
                               href={item.href}
+                              prefetch
                               onClick={() => setMenuOpen(false)}
                               aria-current={isActive(pathname, item.href) ? "page" : undefined}
                               className={clsx(
@@ -337,6 +339,7 @@ export function AppShell({
                         <li key={item.href}>
                           <Link
                             href={item.href}
+                            prefetch
                             onClick={() => setMenuOpen(false)}
                             className="flex items-center gap-2.5 rounded-lg bg-sand px-3 py-2.5 text-sm font-bold text-ink-soft"
                           >
@@ -388,6 +391,7 @@ export function AppShell({
               <li key={item.href}>
                 <Link
                   href={item.href}
+                  prefetch
                   aria-current={active ? "page" : undefined}
                   className={clsx(
                     "flex flex-col items-center gap-1 px-1 py-2.5 text-[11px] font-bold transition-colors",
