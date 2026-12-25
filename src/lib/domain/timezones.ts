@@ -1,0 +1,91 @@
+// A practical list of IANA time zones for the settings selector. Any other
+// valid zone already saved on a profile is added as an option at render time.
+
+export interface TimezoneOption {
+  value: string;
+  label: string;
+}
+
+export const TIMEZONE_OPTIONS: TimezoneOption[] = [
+  { value: "Africa/Lagos", label: "Lagos — West Africa Time (WAT)" },
+  { value: "Africa/Accra", label: "Accra — Ghana" },
+  { value: "Africa/Abidjan", label: "Abidjan — Côte d’Ivoire" },
+  { value: "Africa/Dakar", label: "Dakar — Senegal" },
+  { value: "Africa/Douala", label: "Douala — Cameroon" },
+  { value: "Africa/Kinshasa", label: "Kinshasa — DR Congo" },
+  { value: "Africa/Cairo", label: "Cairo — Egypt" },
+  { value: "Africa/Casablanca", label: "Casablanca — Morocco" },
+  { value: "Africa/Algiers", label: "Algiers — Algeria" },
+  { value: "Africa/Tunis", label: "Tunis — Tunisia" },
+  { value: "Africa/Khartoum", label: "Khartoum — Sudan" },
+  { value: "Africa/Addis_Ababa", label: "Addis Ababa — Ethiopia" },
+  { value: "Africa/Nairobi", label: "Nairobi — East Africa Time" },
+  { value: "Africa/Kampala", label: "Kampala — Uganda" },
+  { value: "Africa/Dar_es_Salaam", label: "Dar es Salaam — Tanzania" },
+  { value: "Africa/Kigali", label: "Kigali — Rwanda" },
+  { value: "Africa/Lusaka", label: "Lusaka — Zambia" },
+  { value: "Africa/Harare", label: "Harare — Zimbabwe" },
+  { value: "Africa/Johannesburg", label: "Johannesburg — South Africa" },
+  { value: "Africa/Maputo", label: "Maputo — Mozambique" },
+  { value: "Africa/Windhoek", label: "Windhoek — Namibia" },
+  { value: "Europe/London", label: "London — United Kingdom" },
+  { value: "Europe/Dublin", label: "Dublin — Ireland" },
+  { value: "Europe/Lisbon", label: "Lisbon — Portugal" },
+  { value: "Europe/Paris", label: "Paris — France" },
+  { value: "Europe/Brussels", label: "Brussels — Belgium" },
+  { value: "Europe/Amsterdam", label: "Amsterdam — Netherlands" },
+  { value: "Europe/Berlin", label: "Berlin — Germany" },
+  { value: "Europe/Zurich", label: "Zurich — Switzerland" },
+  { value: "Europe/Vienna", label: "Vienna — Austria" },
+  { value: "Europe/Madrid", label: "Madrid — Spain" },
+  { value: "Europe/Rome", label: "Rome — Italy" },
+  { value: "Europe/Stockholm", label: "Stockholm — Sweden" },
+  { value: "Europe/Warsaw", label: "Warsaw — Poland" },
+  { value: "Europe/Athens", label: "Athens — Greece" },
+  { value: "Europe/Istanbul", label: "Istanbul — Türkiye" },
+  { value: "Europe/Moscow", label: "Moscow — Russia" },
+  { value: "America/New_York", label: "New York — Eastern Time" },
+  { value: "America/Toronto", label: "Toronto — Eastern Time" },
+  { value: "America/Chicago", label: "Chicago — Central Time" },
+  { value: "America/Denver", label: "Denver — Mountain Time" },
+  { value: "America/Phoenix", label: "Phoenix — Arizona" },
+  { value: "America/Los_Angeles", label: "Los Angeles — Pacific Time" },
+  { value: "America/Vancouver", label: "Vancouver — Pacific Time" },
+  { value: "America/Mexico_City", label: "Mexico City — Mexico" },
+  { value: "America/Bogota", label: "Bogotá — Colombia" },
+  { value: "America/Lima", label: "Lima — Peru" },
+  { value: "America/Sao_Paulo", label: "São Paulo — Brazil" },
+  { value: "America/Argentina/Buenos_Aires", label: "Buenos Aires — Argentina" },
+  { value: "Asia/Dubai", label: "Dubai — United Arab Emirates" },
+  { value: "Asia/Riyadh", label: "Riyadh — Saudi Arabia" },
+  { value: "Asia/Kuwait", label: "Kuwait City — Kuwait" },
+  { value: "Asia/Qatar", label: "Doha — Qatar" },
+  { value: "Asia/Beirut", label: "Beirut — Lebanon" },
+  { value: "Asia/Jerusalem", label: "Jerusalem — Israel" },
+  { value: "Asia/Karachi", label: "Karachi — Pakistan" },
+  { value: "Asia/Kolkata", label: "Kolkata — India" },
+  { value: "Asia/Dhaka", label: "Dhaka — Bangladesh" },
+  { value: "Asia/Bangkok", label: "Bangkok — Thailand" },
+  { value: "Asia/Jakarta", label: "Jakarta — Indonesia" },
+  { value: "Asia/Kuala_Lumpur", label: "Kuala Lumpur — Malaysia" },
+  { value: "Asia/Singapore", label: "Singapore" },
+  { value: "Asia/Manila", label: "Manila — Philippines" },
+  { value: "Asia/Hong_Kong", label: "Hong Kong" },
+  { value: "Asia/Shanghai", label: "Shanghai — China" },
+  { value: "Asia/Seoul", label: "Seoul — South Korea" },
+  { value: "Asia/Tokyo", label: "Tokyo — Japan" },
+  { value: "Australia/Perth", label: "Perth — Australia" },
+  { value: "Australia/Brisbane", label: "Brisbane — Australia" },
+  { value: "Australia/Sydney", label: "Sydney — Australia" },
+  { value: "Australia/Melbourne", label: "Melbourne — Australia" },
+  { value: "Pacific/Auckland", label: "Auckland — New Zealand" },
+  { value: "Pacific/Fiji", label: "Suva — Fiji" },
+  { value: "UTC", label: "UTC — Coordinated Universal Time" },
+];
+
+export function timezoneOptionsWith(current: string): TimezoneOption[] {
+  if (!current || TIMEZONE_OPTIONS.some((option) => option.value === current)) {
+    return TIMEZONE_OPTIONS;
+  }
+  return [{ value: current, label: `${current} — your current time zone` }, ...TIMEZONE_OPTIONS];
+}
