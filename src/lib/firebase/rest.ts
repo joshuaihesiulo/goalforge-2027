@@ -11,7 +11,7 @@ export const FIREBASE_SESSION_COOKIE = "gf_fb_session";
 const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
 const FIRESTORE_BASE = "https://firestore.googleapis.com/v1";
 const IDTK_BASE = "https://identitytoolkit.googleapis.com/v1";
-const CERT_URL = "https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com";
+const CERT_URL = "https://www.googleapis.com/identitytoolkit/v3/relyingparty/publicKeys";
 
 function env(name: string): string {
   return process.env[name]?.trim() ?? "";
@@ -34,6 +34,15 @@ function privateKey(): string {
 
 function b64url(input: string | Buffer): string {
   return Buffer.from(input).toString("base64url");
+}
+
+async function readJson(response: Response, label: string): Promise<Record<string, unknown>> {
+  const text = await response.text();
+  try {
+    return JSON.parse(text) as Record<string, unknown>;
+  } catch {
+    throw new Error(`${label} HTTP ${response.status}: ${text.slice(0, 180)}`);
+  }
 }
 
 export interface DecodedFirebaseSession {
@@ -73,7 +82,7 @@ export async function getGoogleAccessToken(): Promise<string> {
       assertion: `${signingInput}.${signature}`,
     }),
   });
-  const data = (await response.json()) as { access_token?: string; expires_in?: number; error_description?: string };
+  const data = (await readJson(response, "GOOGLE_TOKEN")) as { access_token?: string; expires_in?: number; error_description?: string };
   if (!response.ok || !data.access_token) {
     throw new Error(`FIREBASE_TOKEN_ERROR: ${data.error_description ?? response.status}`);
   }
@@ -93,7 +102,7 @@ export async function firebaseRestAuth(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
-  return (await response.json()) as {
+  return (await readJson(response, `IDTK_${action}`)) as {
     idToken?: string;
     localId?: string;
     email?: string;
@@ -104,12 +113,13 @@ export async function firebaseRestAuth(
 /** Firebase Admin REST: create a signed session cookie from an ID token (max 2 weeks). */
 export async function createFirebaseSessionCookie(idToken: string, expiresInMs: number): Promise<string> {
   const seconds = Math.min(14 * 24 * 60 * 60, Math.floor(expiresInMs / 1000));
-  const response = await fetch(`${IDTK_BASE}/accounts:createSessionCookie?key=${encodeURIComponent(apiKey())}`, {
+  const token = await getGoogleAccessToken();
+  const response = await fetch("https://www.googleapis.com/identitytoolkit/v3/relyingparty/createSessionCookie", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
     body: JSON.stringify({ idToken, expiresIn: `${seconds}s` }),
   });
-  const data = (await response.json()) as { sessionCookie?: string; error?: { message?: string } };
+  const data = (await readJson(response, "IDTK_createSessionCookie")) as { sessionCookie?: string; error?: { message?: string } };
   if (!response.ok || !data.sessionCookie) {
     throw new Error(`FIREBASE_SESSION_COOKIE_ERROR: ${data.error?.message ?? response.status}`);
   }
@@ -149,7 +159,12 @@ export async function verifyFirebaseSessionCookie(cookie: string): Promise<Decod
       user_id?: string;
     };
     if (!payload.sub || !payload.aud || payload.aud !== projectId()) return null;
-    if (payload.iss !== `https://securetoken.google.com/${projectId()}`) return null;
+    if (
+      payload.iss !== `https://session.firebase.google.com/${projectId()}` &&
+      payload.iss !== `https://securetoken.google.com/${projectId()}`
+    ) {
+      return null;
+    }
     if (!payload.exp || payload.exp * 1000 < Date.now()) return null;
 
     const certs = await googlePublicCerts();
@@ -274,7 +289,7 @@ export async function firestoreListDocuments(collection: string): Promise<{ key:
     if (pageToken) url.searchParams.set("pageToken", pageToken);
     const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
     if (!response.ok) throw new Error(`FIRESTORE_LIST_ERROR: ${response.status}`);
-    const data = (await response.json()) as { documents?: FirestoreDoc[]; nextPageToken?: string };
+    const data = (await readJson(response, `FIRESTORE_LIST_${collection}`)) as { documents?: FirestoreDoc[]; nextPageToken?: string };
     for (const doc of data.documents ?? []) out.push(decodeDoc(doc));
     pageToken = data.nextPageToken;
     if (!pageToken) break;
@@ -290,7 +305,7 @@ export async function firestoreGetDocument(
   const response = await fetch(docPath(collection, docId), { headers: { Authorization: `Bearer ${token}` } });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`FIRESTORE_GET_ERROR: ${response.status}`);
-  return decodeDoc((await response.json()) as FirestoreDoc);
+  return decodeDoc((await readJson(response, `FIRESTORE_GET_${collection}`)) as unknown as FirestoreDoc);
 }
 
 export async function firestoreSetDocument(collection: string, docId: string, row: Record<string, unknown>): Promise<void> {
@@ -307,7 +322,7 @@ export async function firestoreSetDocument(collection: string, docId: string, ro
   });
   if (!response.ok) {
     const text = await response.text();
-    throw new Error(`FIRESTORE_SET_ERROR: ${response.status} ${text.slice(0, 200)}`);
+    throw new Error(`FIRESTORE_SET_${collection}_${docId}: ${response.status} ${text.slice(0, 200)}`);
   }
 }
 
