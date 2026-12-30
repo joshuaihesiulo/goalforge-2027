@@ -10,6 +10,7 @@ import {
   CalendarRange,
   Gem,
   Home,
+  ListChecks,
   LogOut,
   Menu,
   NotebookPen,
@@ -45,6 +46,7 @@ const PRIMARY_NAV: { title: string; items: NavItem[] }[] = [
   {
     title: "My Plan",
     items: [
+      { href: "/breakdown", label: "Targets & to-do", icon: ListChecks },
       { href: "/today", label: "Today", icon: Sun },
       { href: "/week", label: "Week", icon: CalendarDays },
       { href: "/month", label: "Month", icon: CalendarRange },

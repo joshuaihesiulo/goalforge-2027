@@ -7,6 +7,7 @@ const PROTECTED_PREFIXES = [
   "/home",
   "/onboarding",
   "/goals",
+  "/breakdown",
   "/today",
   "/week",
   "/month",

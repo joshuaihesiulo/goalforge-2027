@@ -24,8 +24,8 @@ export function GoalforgeMark({
       aria-label={title}
       xmlns="http://www.w3.org/2000/svg"
     >
-      <path d="M14 40 L60 2 L60 44 L44 28 Z" fill={color} />
-      <path d="M0 58 L36 24 L36 58 L22 44 Z" fill={color} />
+      <path d="M12 43 L60 2 L60 47 L45 31 Z" fill={color} />
+      <path d="M0 56 L45 18 L45 56 L27 38 Z" fill={color} />
     </svg>
   );
 }
